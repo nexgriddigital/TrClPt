@@ -59,10 +59,10 @@ export function GallerySection() {
   return (
     <section
       id="galeri"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+      className="border-b border-[var(--border-hairline)] bg-black/20"
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div className="max-w-xl">
             <p className="text-xs text-[var(--accent-brass)] mb-3">
               Düğme Koleksiyonu &amp; Atölye
@@ -80,11 +80,11 @@ export function GallerySection() {
             </h2>
           </div>
 
-          {/* Etkileşimli Malzeme Filtre Sekmeleri */}
+          {/* Etkileşimli Malzeme Filtre Sekmeleri (Mobilde yatay kaydırmalı) */}
           <div
             role="group"
             aria-label="Düğme koleksiyonu filtreleri"
-            className="flex flex-wrap items-center gap-1.5 p-1 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm"
+            className="flex sm:flex-wrap items-center gap-1.5 p-1 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-x-auto no-scrollbar max-w-full"
           >
             {FILTER_CATEGORIES.map((category) => {
               const selected = category === activeCategory;
@@ -97,7 +97,7 @@ export function GallerySection() {
                     setSelectedIndex(null);
                   }}
                   aria-pressed={selected}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 ${
                     selected
                       ? 'bg-[var(--accent-brass)] text-[var(--accent-ink)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -110,10 +110,10 @@ export function GallerySection() {
           </div>
         </div>
 
-        {/* Filtrelenebilir Düğme ve Atölye Izgarası */}
+        {/* Filtrelenebilir Düğme ve Atölye Izgarası (Mobilde 2 sütun) */}
         <motion.div
           layout={!shouldReduceMotion}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
         >
           <AnimatePresence mode="popLayout">
             {visibleItems.map((item, idx) => {
@@ -168,28 +168,28 @@ export function GallerySection() {
                     </span>
                   </div>
 
-                  <div className="p-4 flex-1 flex flex-col justify-between w-full">
+                  <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between w-full">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-[11px] text-[var(--accent-brass)]">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="text-[11px] text-[var(--accent-brass)] truncate">
                           {item.category}
                         </span>
                         {/* Gerçek Malzeme Renk Tonu Örnekleri */}
-                        <span className="flex items-center gap-1" aria-hidden="true">
+                        <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
                           {item.toneSwatches.map((hex) => (
                             <span
                               key={hex}
-                              className="w-2.5 h-2.5 rounded-full border border-white/25"
+                              className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-white/25"
                               style={{ backgroundColor: hex }}
                             />
                           ))}
                         </span>
                       </div>
-                      <h3 className="font-display text-lg font-semibold text-[var(--text-primary)] leading-snug">
+                      <h3 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] leading-snug">
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-xs text-[var(--text-muted)] mt-2 leading-relaxed">
+                    <p className="hidden sm:block text-xs text-[var(--text-muted)] mt-2 leading-relaxed">
                       {item.toneNote}
                     </p>
                   </div>
@@ -212,7 +212,7 @@ export function GallerySection() {
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={closeModal}
-            className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
           >
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 10 }}
@@ -222,27 +222,26 @@ export function GallerySection() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-4xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
             >
-              <div className="px-5 py-3.5 border-b border-[var(--border-hairline)] flex items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-xl text-[var(--text-primary)]">
+              <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--border-hairline)] flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg sm:text-xl text-[var(--text-primary)] truncate">
                     {activeItem.title}
                   </h3>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    {activeItem.category} · {activeItem.toneNote} · {selectedIndex + 1} /{' '}
-                    {visibleItems.length}
+                  <p className="text-xs text-[var(--text-muted)] truncate">
+                    {activeItem.category} · {selectedIndex + 1} / {visibleItems.length}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={closeModal}
                   aria-label="Görseli kapat"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors shrink-0"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="relative bg-black flex items-center justify-center max-h-[70vh]">
+              <div className="relative bg-black flex items-center justify-center max-h-[65vh] sm:max-h-[70vh]">
                 <motion.img
                   key={activeItem.id}
                   initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.4 }}
@@ -251,12 +250,12 @@ export function GallerySection() {
                   src={activeItem.src}
                   alt={activeItem.alt}
                   referrerPolicy="no-referrer"
-                  className="w-full max-h-[70vh] object-contain"
+                  className="w-full max-h-[65vh] sm:max-h-[70vh] object-contain"
                 />
               </div>
 
-              <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+              <div className="px-4 sm:px-5 py-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] line-clamp-2">
                   {activeItem.alt}
                 </p>
                 <div className="flex items-center gap-2 shrink-0">
@@ -264,7 +263,7 @@ export function GallerySection() {
                     type="button"
                     onClick={showPrev}
                     aria-label="Önceki görsel"
-                    className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
+                    className="w-11 h-11 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -272,7 +271,7 @@ export function GallerySection() {
                     type="button"
                     onClick={showNext}
                     aria-label="Sonraki görsel"
-                    className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
+                    className="w-11 h-11 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>

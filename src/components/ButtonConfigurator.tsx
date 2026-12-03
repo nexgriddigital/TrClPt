@@ -53,9 +53,9 @@ export function ButtonConfigurator() {
   return (
     <div
       id="dugme-secici"
-      className="mt-14 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
+      className="mt-10 sm:mt-14 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
     >
-      <div className="px-6 py-5 border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h3 className="font-display text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">
             Düğme ve Renk Tonu Seçici
@@ -70,8 +70,8 @@ export function ButtonConfigurator() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Sol Kontrol Paneli */}
-        <div className="lg:col-span-7 p-6 sm:p-8 space-y-6 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)]">
+        {/* Sol Kontrol Paneli (Mobilde canlı önizlemenin hemen altında) */}
+        <div className="order-2 lg:order-1 lg:col-span-7 p-5 sm:p-8 space-y-6 lg:border-r border-[var(--border-hairline)]">
           {/* 1. Tür Seçimi */}
           <div>
             <p className="text-xs font-medium text-[var(--text-secondary)] mb-3">
@@ -118,7 +118,7 @@ export function ButtonConfigurator() {
                     type="button"
                     onClick={() => setSelectedSizeId(size.id)}
                     aria-pressed={selected}
-                    className={`p-3 rounded-sm border text-left transition-colors duration-200 ${
+                    className={`min-h-[44px] p-3 rounded-sm border text-left transition-colors duration-200 ${
                       selected
                         ? 'bg-[var(--bg-elevated)] border-[var(--accent-brass)]'
                         : 'bg-[var(--bg-canvas)]/60 border-[var(--border-hairline)] hover:border-[var(--border-brass)]'
@@ -150,7 +150,7 @@ export function ButtonConfigurator() {
                     type="button"
                     onClick={() => setSelectedColorId(color.id)}
                     aria-pressed={selected}
-                    className={`inline-flex items-center gap-2 px-3 py-2 rounded-sm border text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3 py-2 rounded-sm border text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
                       selected
                         ? 'bg-[var(--bg-elevated)] border-[var(--accent-brass)] text-[var(--text-primary)]'
                         : 'bg-[var(--bg-canvas)]/60 border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-brass)]'
@@ -182,7 +182,7 @@ export function ButtonConfigurator() {
                     type="button"
                     onClick={() => setSelectedFabricId(fabric.id)}
                     aria-pressed={selected}
-                    className={`inline-flex items-center gap-2 px-3 py-2 rounded-sm border text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3 py-2 rounded-sm border text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
                       selected
                         ? 'bg-[var(--bg-elevated)] border-[var(--accent-brass)] text-[var(--text-primary)]'
                         : 'bg-[var(--bg-canvas)]/60 border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-brass)]'
@@ -199,10 +199,30 @@ export function ButtonConfigurator() {
               })}
             </div>
           </div>
+
+          {/* Mobil Alt Seçim Özeti ve WhatsApp Aksiyonu (Kontrollerin hemen altında) */}
+          <div className="lg:hidden pt-5 border-t border-[var(--border-hairline)]">
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-3.5">
+              Seçiminiz:{' '}
+              <span className="text-[var(--text-primary)] font-medium">
+                {activeType.label} · {activeSize.label} ({activeSize.usage}) ·{' '}
+                {activeColor.label} · {activeFabric.label}
+              </span>
+            </p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-colors duration-200 rounded-sm whitespace-nowrap"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Bu seçimle WhatsApp&apos;tan yazın</span>
+            </a>
+          </div>
         </div>
 
-        {/* Sağ Vitrin: Gerçek Malzeme Fotoğrafı + Tam Ortalanmış Ton & Ölçü Eşleştirme */}
-        <div className="lg:col-span-5 flex flex-col justify-between bg-[var(--bg-elevated)]/30">
+        {/* Sağ Vitrin: Mobilde üstte gösterilir ki seçim yaptıkça anlık değişim görülsün */}
+        <div className="order-1 lg:order-2 lg:col-span-5 flex flex-col justify-between bg-[var(--bg-elevated)]/30 border-b lg:border-b-0 border-[var(--border-hairline)]">
           <div>
             {/* Üst: Seçilen Malzemenin Gerçek Makro Fotoğrafı */}
             <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
@@ -240,14 +260,14 @@ export function ButtonConfigurator() {
             </div>
 
             {/* Orta: Kumaş Zemini Üzerinde Orantılı Ton ve Çap Eşleştirme */}
-            <div className="p-6 pb-2">
-              <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-3">
+            <div className="p-4 sm:p-6 pb-4 sm:pb-2">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-2.5 sm:mb-3">
                 <span>{activeFabric.label} Zemin</span>
                 <span className="font-tabular">Çap: Ø {activeSize.mm} mm</span>
               </div>
 
               <div
-                className="relative h-40 rounded-sm border fabric-weave flex items-center justify-center gap-8 px-6 transition-colors duration-300"
+                className="relative h-36 sm:h-40 rounded-sm border fabric-weave flex items-center justify-center gap-6 sm:gap-8 px-4 sm:px-6 transition-colors duration-300"
                 style={{
                   backgroundColor: activeFabric.bg,
                   borderColor: activeFabric.border,
@@ -376,8 +396,8 @@ export function ButtonConfigurator() {
             </div>
           </div>
 
-          {/* Alt Seçim Özeti ve WhatsApp Aksiyonu */}
-          <div className="p-6 pt-4">
+          {/* Masaüstü Alt Seçim Özeti ve WhatsApp Aksiyonu */}
+          <div className="hidden lg:block p-6 pt-4">
             <div className="pt-4 border-t border-[var(--border-hairline)]">
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
                 Seçiminiz:{' '}

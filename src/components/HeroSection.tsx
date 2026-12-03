@@ -79,8 +79,8 @@ export function HeroSection() {
       ref={containerRef}
       className="relative overflow-hidden border-b border-[var(--border-hairline)]"
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">
           {/* Sol Kolon */}
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
@@ -88,14 +88,14 @@ export function HeroSection() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex flex-col justify-center"
           >
-            <p className="text-xs tracking-wide text-[var(--accent-brass)] mb-4">
+            <p className="text-xs tracking-wide text-[var(--accent-brass)] mb-3 sm:mb-4">
               {SITE_CONFIG.tagline} · {SITE_CONFIG.locationShort}
             </p>
 
             <h1
-              className="font-display font-normal text-[var(--text-primary)] leading-[1.05] max-w-xl"
+              className="font-display font-normal text-[var(--text-primary)] leading-[1.06] max-w-xl"
               style={{
-                fontSize: 'clamp(2.35rem, 4.3vw, 4.1rem)',
+                fontSize: 'clamp(2.25rem, 4.3vw, 4.1rem)',
                 textWrap: 'balance',
               }}
             >
@@ -104,18 +104,18 @@ export function HeroSection() {
               ilikle buluşsun.
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            <p className="mt-4 sm:mt-6 text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
               Sedef, doğal boynuz, korozo, antik pirinç ve kumaş kaplama düğme
               seçkimizle kıyafetinize en uygun tonu bulun; ilik açma ve sağlam dikimi
               aynı tezgahta özenle tamamlayalım.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-all duration-200 rounded-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
+                className="min-h-[46px] inline-flex items-center justify-center gap-2.5 px-6 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-all duration-200 rounded-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp&apos;tan yazın</span>
@@ -123,7 +123,7 @@ export function HeroSection() {
 
               <a
                 href={SITE_CONFIG.contact.phoneHref}
-                className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-all duration-200 rounded-sm whitespace-nowrap shrink-0 font-tabular active:scale-[0.98]"
+                className="min-h-[46px] inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-all duration-200 rounded-sm whitespace-nowrap shrink-0 font-tabular active:scale-[0.98]"
               >
                 <Phone className="w-4 h-4 text-[var(--accent-brass)]" aria-hidden="true" />
                 <span>{SITE_CONFIG.contact.phoneDisplay}</span>
@@ -391,8 +391,8 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* 4 Malzeme Sekmesi */}
-            <div className="grid grid-cols-4 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] divide-x divide-[var(--border-hairline)]">
+            {/* 4 Malzeme Sekmesi (Mobilde 2x2 rahat dokunma alanı, masaüstünde 4 sütun) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
               {specimens.map((item, idx) => {
                 const selected = idx === activeSpecimenIdx;
                 return (
@@ -401,7 +401,11 @@ export function HeroSection() {
                     type="button"
                     onClick={() => handleSelectSpecimen(idx)}
                     aria-pressed={selected}
-                    className={`relative py-3 px-2 flex items-center justify-center gap-2 text-xs font-medium transition-colors duration-200 whitespace-nowrap ${
+                    className={`relative min-h-[44px] py-3 px-3 flex items-center justify-center gap-2 text-xs font-medium transition-colors duration-200 whitespace-nowrap border-b sm:border-b-0 border-r border-[var(--border-hairline)] ${
+                      idx % 2 === 1 ? 'border-r-0 sm:border-r' : ''
+                    } ${idx === specimens.length - 1 ? 'sm:border-r-0' : ''} ${
+                      idx >= 2 ? 'border-b-0' : ''
+                    } ${
                       selected
                         ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]/40'

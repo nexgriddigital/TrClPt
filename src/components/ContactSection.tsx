@@ -41,9 +41,9 @@ export function ContactSection() {
   );
 
   return (
-    <section id="iletisim" className="bg-[var(--bg-canvas)]">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <section id="iletisim" className="bg-black/20">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
           {/* Sol Kolon: İletişim Bilgileri ve Konum */}
           <motion.div
             initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
@@ -170,7 +170,7 @@ export function ContactSection() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Örn. Ayşe Yılmaz"
                   required
-                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -188,7 +188,7 @@ export function ContactSection() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Örn. 1 adet yün kaban için 4 göz ilik ve boynuz düğme dikimi yaptırmak istiyorum."
                   required
-                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none resize-y transition-colors"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none resize-y transition-colors"
                 />
               </div>
 
@@ -200,7 +200,7 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-all duration-200 rounded-sm whitespace-nowrap active:scale-[0.99]"
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-all duration-200 rounded-sm whitespace-nowrap active:scale-[0.99]"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp&apos;ta Mesajı Gönder</span>

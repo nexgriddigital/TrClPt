@@ -19,10 +19,10 @@ export function GuideSection() {
   return (
     <section
       id="rehber"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+      className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/45"
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="max-w-2xl mb-10">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+        <div className="max-w-2xl mb-8 sm:mb-10">
           <p className="text-xs text-[var(--accent-brass)] mb-3">Atölye Rehberi</p>
           <h2
             className="font-display font-normal text-[var(--text-primary)] leading-tight"
@@ -37,7 +37,7 @@ export function GuideSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {SITE_CONFIG.guides.map((article, idx) => (
             <motion.article
               key={article.id}
@@ -45,7 +45,7 @@ export function GuideSection() {
               whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className="flex flex-col justify-between p-6 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
+              className="flex flex-col justify-between p-5 sm:p-6 bg-[var(--bg-canvas)]/92 backdrop-blur-[2px] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-4">
@@ -63,11 +63,11 @@ export function GuideSection() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[var(--border-hairline)]">
+              <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   onClick={() => setActiveArticle(article)}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-brass)] hover:text-[var(--accent-brass-hover)] transition-colors whitespace-nowrap group"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-brass)] hover:text-[var(--accent-brass-hover)] transition-colors whitespace-nowrap group"
                 >
                   <span>Yazıyı oku</span>
                   <ArrowRight
@@ -119,7 +119,7 @@ export function GuideSection() {
                   type="button"
                   onClick={() => setActiveArticle(null)}
                   aria-label="Yazıyı kapat"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors shrink-0"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors shrink-0"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>

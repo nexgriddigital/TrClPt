@@ -8,8 +8,8 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] pb-20 md:pb-10">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12">
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 pb-24 md:pb-12">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-5">
               <a
@@ -92,23 +92,23 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Mobil Sabit Alt Bar (WhatsApp / Ara) - Yükseklik <= %15 mobil görünüm sınırı içinde */}
+      {/* Mobil Sabit Alt Bar (WhatsApp / Ara) */}
       <div
         aria-label="Hızlı iletişim çubuğu"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-12 bg-[var(--bg-surface)]/95 backdrop-blur-md border-t border-[var(--border-hairline)] grid grid-cols-2"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 min-h-[50px] pb-[env(safe-area-inset-bottom)] bg-[var(--bg-surface)]/95 backdrop-blur-md border-t border-[var(--border-hairline)] grid grid-cols-2"
       >
         <a
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 text-xs font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] whitespace-nowrap"
+          className="min-h-[50px] flex items-center justify-center gap-2 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] whitespace-nowrap"
         >
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
         <a
           href={SITE_CONFIG.contact.phoneHref}
-          className="flex items-center justify-center gap-2 text-xs font-medium text-[var(--text-primary)] font-tabular whitespace-nowrap"
+          className="min-h-[50px] flex items-center justify-center gap-2 text-sm font-medium text-[var(--text-primary)] font-tabular whitespace-nowrap"
         >
           <Phone className="w-4 h-4 text-[var(--accent-brass)]" aria-hidden="true" />
           <span>Ara</span>

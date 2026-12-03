@@ -17,6 +17,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { AtelierMarquee } from './components/AtelierMarquee';
 import { Footer } from './components/Footer';
+import crocodileLeatherTexture from './assets/images/crocodile_leather_texture_1796317686060.jpg';
 
 const ButtonConfigurator = lazy(() =>
   import('./components/ButtonConfigurator').then((m) => ({
@@ -91,7 +92,27 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] atelier-grain selection:bg-[var(--accent-brass)] selection:text-[var(--accent-ink)]">
+      <div className="min-h-screen relative isolate bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-brass)] selection:text-[var(--accent-ink)]">
+        {/* Timsah derisi dokulu sabit arka plan katmanı */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
+        >
+          <img
+            src={crocodileLeatherTexture}
+            alt=""
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover opacity-35"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 90% 60% at 50% 10%, rgba(16, 15, 13, 0.32), rgba(10, 9, 8, 0.72) 100%)',
+            }}
+          />
+        </div>
         {/* Klavye ile hızlı ana içeriğe atlama bağlantısı */}
         <a
           href="#hakkimizda"
@@ -113,17 +134,17 @@ export default function App() {
           {/* 4. Hakkımızda Bölümü */}
           <section
             id="hakkimizda"
-            className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+            className="border-b border-[var(--border-hairline)] bg-black/20"
           >
-            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-stretch">
                 {/* Atölye Fotoğrafı */}
                 <motion.div
                   initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
                   whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45 }}
-                  className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] rounded-sm overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                  className="lg:col-span-5 relative aspect-[4/3] sm:aspect-auto sm:min-h-[360px] rounded-sm overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                 >
                   {!aboutImgError ? (
                     <img
@@ -178,7 +199,7 @@ export default function App() {
                   </div>
 
                   {/* 3 Temel Bilgi (Boşluk ve ince çizgi ile ayrılmış) */}
-                  <div className="mt-8 pt-7 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <div className="mt-6 sm:mt-8 pt-6 sm:pt-7 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
                     {SITE_CONFIG.about.facts.map((fact, idx) => (
                       <div key={fact.label}>
                         <span className="font-tabular text-xs text-[var(--accent-brass)] block mb-1.5">
@@ -195,7 +216,7 @@ export default function App() {
                   </div>
 
                   {/* Sosyal Kanıt / Google Değerlendirme Bloğu (Uydurma veri yok) */}
-                  <div className="mt-8 pt-5 stitch-divider flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="mt-6 sm:mt-8 pt-5 stitch-divider flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium text-[var(--text-primary)]">
                         {SITE_CONFIG.contact.googleRatingScore
@@ -234,10 +255,10 @@ export default function App() {
           {/* 5. Hizmetlerimiz + Etkileşimli Düğme Seçici */}
           <section
             id="hizmetler"
-            className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/55"
+            className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/45"
           >
-            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 sm:mb-10">
                 <div className="max-w-xl">
                   <p className="text-xs text-[var(--accent-brass)] mb-3">
                     Düğme &amp; Hizmetlerimiz
@@ -262,7 +283,7 @@ export default function App() {
               </div>
 
               {/* Asimetrik Bento Hizmet Izgarası */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
                 {SITE_CONFIG.services.map((service, index) => (
                   <motion.div
                     key={service.number}
@@ -270,7 +291,7 @@ export default function App() {
                     whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.35, delay: index * 0.04 }}
-                    className={`p-6 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm flex flex-col justify-between ${
+                    className={`p-5 sm:p-6 bg-[var(--bg-canvas)]/92 backdrop-blur-[2px] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm flex flex-col justify-between ${
                       service.featured ? 'lg:col-span-2' : 'lg:col-span-1'
                     }`}
                   >
@@ -307,10 +328,10 @@ export default function App() {
           {/* 7. Çalışma İlkeleri (4 İlke) */}
           <section
             id="ilkeler"
-            className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+            className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/45"
           >
-            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-              <div className="max-w-2xl mb-10">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+              <div className="max-w-2xl mb-8 sm:mb-10">
                 <p className="text-xs text-[var(--accent-brass)] mb-3">Çalışma İlkeleri</p>
                 <h2
                   className="font-display font-normal text-[var(--text-primary)] leading-tight"
@@ -325,7 +346,7 @@ export default function App() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
                 {SITE_CONFIG.principles.map((principle, idx) => (
                   <motion.div
                     key={principle.number}
@@ -333,7 +354,7 @@ export default function App() {
                     whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.3, delay: idx * 0.05 }}
-                    className="p-6 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
+                    className="p-5 sm:p-6 bg-[var(--bg-canvas)]/92 backdrop-blur-[2px] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
                   >
                     <span className="font-tabular text-xs text-[var(--accent-brass)] block mb-3">
                       {principle.number}

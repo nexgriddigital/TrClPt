@@ -18,9 +18,9 @@ export function ProcessSection() {
     <section
       id="surec"
       ref={sectionRef}
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+      className="border-b border-[var(--border-hairline)] bg-black/20"
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
         {/* Başlık */}
         <div className="max-w-2xl">
           <p className="text-xs text-[var(--accent-brass)] mb-3">Çalışma Süreci</p>
@@ -49,7 +49,7 @@ export function ProcessSection() {
         </div>
 
         {/* 5 Adımlı Süreç Izgarası */}
-        <div className="mt-8 lg:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="mt-7 lg:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-5">
           {SITE_CONFIG.processSteps.map((step, index) => {
             const isActive = activeStep === index;
             return (
@@ -61,7 +61,7 @@ export function ProcessSection() {
                 whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
-                className={`text-left p-5 rounded-sm border transition-colors duration-200 flex flex-col justify-between ${
+                className={`text-left p-4 sm:p-5 rounded-sm border transition-colors duration-200 flex flex-col justify-between ${
                   isActive
                     ? 'bg-[var(--bg-surface)] border-[var(--border-brass)]'
                     : 'bg-[var(--bg-surface)]/45 border-[var(--border-hairline)] hover:border-[var(--border-brass)]'

@@ -97,7 +97,7 @@ export function Header({ activeSection }: HeaderProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[var(--text-primary)] border border-[var(--border-hairline)] rounded-sm hover:border-[var(--border-brass)] transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[var(--text-primary)] border border-[var(--border-hairline)] rounded-sm hover:border-[var(--border-brass)] transition-colors"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -117,9 +117,9 @@ export function Header({ activeSection }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4"
+            className="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3"
           >
-            <nav aria-label="Mobil gezinme" className="flex flex-col gap-1">
+            <nav aria-label="Mobil gezinme" className="flex flex-col">
               {SITE_CONFIG.navigation.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -127,7 +127,7 @@ export function Header({ activeSection }: HeaderProps) {
                     key={item.id}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`py-2.5 px-2 text-base font-medium border-b border-[var(--border-hairline)] last:border-b-0 transition-colors ${
+                    className={`min-h-[44px] flex items-center px-2 text-base font-medium border-b border-[var(--border-hairline)] last:border-b-0 transition-colors ${
                       isActive
                         ? 'text-[var(--accent-brass)]'
                         : 'text-[var(--text-primary)]'
@@ -142,7 +142,7 @@ export function Header({ activeSection }: HeaderProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] rounded-sm"
+                className="mt-3 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] rounded-sm"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp&apos;tan yazın</span>
