@@ -2,22 +2,26 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
+import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.jpg';
+import buttonsHornTortoiseImg from '../assets/images/buttons_horn_tortoise_1796313204343.jpg';
+import galleryCoveredButtonsImg from '../assets/images/gallery_covered_buttons_1796312758933.jpg';
+import buttonsBrassMetalImg from '../assets/images/buttons_brass_metal_1796313203311.jpg';
 
 const TYPE_PHOTO_MAP: Record<string, { src: string; alt: string }> = {
   sedef: {
-    src: '/src/assets/images/buttons_mother_of_pearl_1796313203964.jpg',
+    src: buttonsMotherOfPearlImg,
     alt: 'Doğal beyaz ve krem sedef gömlek düğmeleri',
   },
   boynuz: {
-    src: '/src/assets/images/buttons_horn_tortoise_1796313204343.jpg',
+    src: buttonsHornTortoiseImg,
     alt: 'Espresso boynuz, kehribar ve zeytin korozo ceket düğmeleri',
   },
   kaplama: {
-    src: '/src/assets/images/gallery_covered_buttons_1796312758933.jpg',
+    src: galleryCoveredButtonsImg,
     alt: 'El presinde kumaş kaplama düğme hazırlanışı',
   },
   citcit: {
-    src: '/src/assets/images/buttons_brass_metal_1796313203311.jpg',
+    src: buttonsBrassMetalImg,
     alt: 'Antik pirinç, bronz ve füme metal ceket düğmeleri',
   },
 };

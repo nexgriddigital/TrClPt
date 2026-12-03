@@ -8,6 +8,15 @@
  * ============================================================================
  */
 
+import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.jpg';
+import buttonsHornTortoiseImg from '../assets/images/buttons_horn_tortoise_1796313204343.jpg';
+import buttonsBrassMetalImg from '../assets/images/buttons_brass_metal_1796313203311.jpg';
+import buttonsShowcaseCounterImg from '../assets/images/buttons_showcase_counter_1796313203118.jpg';
+import galleryButtonCollectionImg from '../assets/images/gallery_button_collection_1796312756334.jpg';
+import galleryCoveredButtonsImg from '../assets/images/gallery_covered_buttons_1796312758933.jpg';
+import galleryButtonholeStitchImg from '../assets/images/gallery_buttonhole_stitch_1796312757446.jpg';
+import gallerySnapsRivetsImg from '../assets/images/gallery_snaps_rivets_1796312757681.jpg';
+
 export interface ServiceItem {
   number: string;
   title: string;
@@ -138,7 +147,7 @@ export const SITE_CONFIG = {
       fill: '#DFD6C7',
       rim: '#F6F1E7',
       thread: '#C9A25F',
-      backdropSrc: '/src/assets/images/buttons_mother_of_pearl_1796313203964.jpg',
+      backdropSrc: buttonsMotherOfPearlImg,
       backdropAlt: 'Koyu kadife zemin üzerinde iki ve dört delikli doğal sedef gömlek düğmeleri',
     },
     {
@@ -150,7 +159,7 @@ export const SITE_CONFIG = {
       fill: '#6E3E1E',
       rim: '#B7783D',
       thread: '#E2C58A',
-      backdropSrc: '/src/assets/images/buttons_horn_tortoise_1796313204343.jpg',
+      backdropSrc: buttonsHornTortoiseImg,
       backdropAlt: 'Koyu taş zemin üzerinde koyu espresso, kehribar ve zeytin tonlarında boynuz ve korozo düğmeler',
     },
     {
@@ -162,7 +171,7 @@ export const SITE_CONFIG = {
       fill: '#7E6131',
       rim: '#CDA460',
       thread: '#E5CA94',
-      backdropSrc: '/src/assets/images/buttons_brass_metal_1796313203311.jpg',
+      backdropSrc: buttonsBrassMetalImg,
       backdropAlt: 'Lacivert yün kumaş üzerinde antik pirinç, bronz ve koyu metal ceket düğmeleri',
     },
     {
@@ -174,8 +183,8 @@ export const SITE_CONFIG = {
       fill: '#3B302A',
       rim: '#9E8B78',
       thread: '#CDA460',
-      backdropSrc: '/src/assets/images/gallery_covered_buttons_1796312758933.jpg',
-      backdropAlt: 'Geleneksel el presi ile krem keten kumaştan kaplama düğme hazırlanışı',
+      backdropSrc: galleryCoveredButtonsImg,
+      backdropAlt: 'Geleneksel el presinde krem keten kumaştan kaplama düğme hazırlanışı',
     },
   ] as HeroButtonSpecimen[],
 
@@ -198,7 +207,7 @@ export const SITE_CONFIG = {
     secondaryStory:
       'İster eksik tek bir düğmeyi kumaşınıza en yakın tonda tamamlamak isteyin, ister ceket veya gömlek seriniz için bütün bir takım seçin; her düğmeyi kumaş ağırlığı, renk tonu ve ilik ölçüsüyle birlikte değerlendiriyoruz.',
     image: {
-      src: '/src/assets/images/buttons_showcase_counter_1796313203118.jpg',
+      src: buttonsShowcaseCounterImg,
       alt: 'İlik Düğmeci Dükkan tezgahında fildişinden kehribara, pirinçten siyaha renk sırasıyla dizilmiş düğme tepsileri',
     },
     facts: [
@@ -316,7 +325,7 @@ export const SITE_CONFIG = {
   gallery: [
     {
       id: 'g1',
-      src: '/src/assets/images/buttons_mother_of_pearl_1796313203964.jpg',
+      src: buttonsMotherOfPearlImg,
       alt: 'Koyu kadife üzerinde yanardöner beyaz ve krem tonlarında iki ve dört delikli doğal sedef gömlek düğmeleri',
       title: 'Doğal Sedef Gömlek Düğmeleri',
       category: 'Sedef & Doğal',
@@ -325,7 +334,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g2',
-      src: '/src/assets/images/buttons_horn_tortoise_1796313204343.jpg',
+      src: buttonsHornTortoiseImg,
       alt: 'Koyu taş zemin üzerinde kumpasla ölçülmüş koyu espresso boynuz, bal kehribar ve zeytin korozo ceket düğmeleri',
       title: 'Boynuz, Kehribar ve Korozo Serisi',
       category: 'Boynuz & Korozo',
@@ -334,7 +343,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g3',
-      src: '/src/assets/images/buttons_brass_metal_1796313203311.jpg',
+      src: buttonsBrassMetalImg,
       alt: 'Lacivert yün kumaş üzerinde antik pirinç, yanık bronz ve füme metal blazer ve kaban düğmeleri',
       title: 'Antik Pirinç ve Bronz Ceket Düğmeleri',
       category: 'Metal & Pirinç',
@@ -343,7 +352,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g4',
-      src: '/src/assets/images/gallery_button_collection_1796312756334.jpg',
+      src: galleryButtonCollectionImg,
       alt: 'Koyu arduvaz tepside sedef, doğal boynuz, mat ceviz ve işlemeli pirinç düğme çeşitleri',
       title: 'Karma Malzeme ve Ölçü Kartelası',
       category: 'Sedef & Doğal',
@@ -352,7 +361,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g5',
-      src: '/src/assets/images/gallery_covered_buttons_1796312758933.jpg',
+      src: galleryCoveredButtonsImg,
       alt: 'Döküm düğme presi ile fildişi keten kumaştan özel kaplama düğme hazırlayan usta',
       title: 'Özel Kalıp Kumaş Kaplama Düğme',
       category: 'Kaplama & İlik',
@@ -361,7 +370,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g6',
-      src: '/src/assets/images/gallery_buttonhole_stitch_1796312757446.jpg',
+      src: galleryButtonholeStitchImg,
       alt: 'Lacivert yün ceket yakasında altın ipek iplikle açılmış temiz göz ilik detayı',
       title: 'İpek İplikli Göz İlik İşçiliği',
       category: 'Kaplama & İlik',
@@ -370,7 +379,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g7',
-      src: '/src/assets/images/gallery_snaps_rivets_1796312757681.jpg',
+      src: gallerySnapsRivetsImg,
       alt: 'Kot ve kanvas kumaş köşesinde antik pirinç çıtçıt ve bakır perçin uygulaması',
       title: 'Pirinç Çıtçıt ve Bakır Perçinler',
       category: 'Metal & Pirinç',
@@ -379,7 +388,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'g8',
-      src: '/src/assets/images/buttons_showcase_counter_1796313203118.jpg',
+      src: buttonsShowcaseCounterImg,
       alt: 'Renk tonlarına göre ahşap bölmelerde dizilmiş yüzlerce düğme çeşidinin yer aldığı dükkan tezgahı',
       title: 'Renk Sıralı Düğme Tezgâhı',
       category: 'Boynuz & Korozo',
