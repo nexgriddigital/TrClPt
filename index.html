@@ -71,12 +71,12 @@
       .boot-arc-wrap{position:absolute;inset:0;width:100%;height:100%;animation:boot-cw 1.9s linear infinite}
       .boot-arc{stroke-dasharray:22 268;stroke-dashoffset:0;animation:boot-thread 1.5s cubic-bezier(.65,0,.35,1) infinite}
       .boot-head{position:absolute;inset:0;width:100%;height:100%;animation:boot-orbit 2.4s cubic-bezier(.6,0,.4,1) infinite}
-      .boot-btn{position:relative;z-index:1;display:block;animation:boot-breathe 2.8s ease-in-out infinite}
+      .boot-btn{position:relative;z-index:1;display:block;backface-visibility:visible;animation:boot-flip 2.2s cubic-bezier(.45,.05,.55,.95) infinite}
       @keyframes boot-cw{to{transform:rotate(360deg)}}
       @keyframes boot-ccw{to{transform:rotate(-360deg)}}
       @keyframes boot-orbit{0%{transform:rotate(-20deg)}50%{transform:rotate(175deg)}100%{transform:rotate(340deg)}}
       @keyframes boot-thread{0%{stroke-dasharray:20 270;stroke-dashoffset:0}50%{stroke-dasharray:140 150;stroke-dashoffset:-75}100%{stroke-dasharray:20 270;stroke-dashoffset:-289}}
-      @keyframes boot-breathe{0%,100%{transform:scale(.96) rotate(-5deg)}50%{transform:scale(1.03) rotate(5deg)}}
+      @keyframes boot-flip{0%,8%{transform:perspective(420px) rotateY(0deg) scale(1)}46%,54%{transform:perspective(420px) rotateY(180deg) scale(1.04)}92%,100%{transform:perspective(420px) rotateY(360deg) scale(1)}}
       @media (prefers-reduced-motion:reduce){.boot-stitch,.boot-arc-wrap,.boot-arc,.boot-head,.boot-btn{animation:none}}
     </style>
   </head>

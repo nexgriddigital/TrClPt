@@ -208,7 +208,7 @@ export function CircularLogoLoader({
         </svg>
 
         <BrandLogo
-          className={`${logoSize} atelier-logo-breathe relative z-10`}
+          className={`${logoSize} atelier-logo-flip relative z-10`}
         />
       </div>
 

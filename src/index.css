@@ -171,13 +171,18 @@
   }
 }
 
-@keyframes atelier-logo-breathe {
+@keyframes atelier-logo-flip {
   0%,
-  100% {
-    transform: scale(0.96) rotate(-5deg);
+  8% {
+    transform: perspective(420px) rotateY(0deg) scale(1);
   }
-  50% {
-    transform: scale(1.03) rotate(5deg);
+  46%,
+  54% {
+    transform: perspective(420px) rotateY(180deg) scale(1.04);
+  }
+  92%,
+  100% {
+    transform: perspective(420px) rotateY(360deg) scale(1);
   }
 }
 
@@ -198,8 +203,9 @@
   animation: atelier-orbit 2.4s cubic-bezier(0.6, 0, 0.4, 1) infinite;
 }
 
-.atelier-logo-breathe {
-  animation: atelier-logo-breathe 2.8s ease-in-out infinite;
+.atelier-logo-flip {
+  backface-visibility: visible;
+  animation: atelier-logo-flip 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -219,7 +225,7 @@
   .atelier-arc-wrap,
   .atelier-arc-stroke,
   .atelier-orbit-dot,
-  .atelier-logo-breathe {
+  .atelier-logo-flip {
     animation: none;
   }
 }
