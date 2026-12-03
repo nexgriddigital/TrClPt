@@ -131,6 +131,77 @@
   animation: button-sheen-sweep 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Düğme ve Terzi Dikişi Yükleme Koreografisi */
+@keyframes atelier-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes atelier-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes atelier-thread-sweep {
+  0% {
+    stroke-dasharray: 20 270;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 140 150;
+    stroke-dashoffset: -75;
+  }
+  100% {
+    stroke-dasharray: 20 270;
+    stroke-dashoffset: -289;
+  }
+}
+
+@keyframes atelier-orbit {
+  0% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(175deg);
+  }
+  100% {
+    transform: rotate(340deg);
+  }
+}
+
+@keyframes atelier-logo-breathe {
+  0%,
+  100% {
+    transform: scale(0.96) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.03) rotate(5deg);
+  }
+}
+
+.atelier-stitch-ring {
+  animation: atelier-ccw 14s linear infinite;
+}
+
+.atelier-arc-wrap {
+  animation: atelier-cw 1.9s linear infinite;
+}
+
+.atelier-arc-stroke {
+  stroke-dasharray: 22 268;
+  animation: atelier-thread-sweep 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.atelier-orbit-dot {
+  animation: atelier-orbit 2.4s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+.atelier-logo-breathe {
+  animation: atelier-logo-breathe 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -143,7 +214,12 @@
     justify-content: center;
   }
 
-  .animate-button-sheen {
+  .animate-button-sheen,
+  .atelier-stitch-ring,
+  .atelier-arc-wrap,
+  .atelier-arc-stroke,
+  .atelier-orbit-dot,
+  .atelier-logo-breathe {
     animation: none;
   }
 }

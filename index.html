@@ -67,20 +67,34 @@
       html,body{margin:0;background:#100f0d;color:#f5f0e6}
       #boot-loader{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#100f0d}
       .boot-ring{position:relative;width:136px;height:136px;display:flex;align-items:center;justify-content:center}
-      .boot-arc{position:absolute;inset:0;width:100%;height:100%;animation:boot-spin 1s linear infinite}
-      @keyframes boot-spin{to{transform:rotate(360deg)}}
-      @media (prefers-reduced-motion:reduce){.boot-arc{animation:none}}
+      .boot-stitch{position:absolute;inset:0;width:100%;height:100%;animation:boot-ccw 14s linear infinite}
+      .boot-arc-wrap{position:absolute;inset:0;width:100%;height:100%;animation:boot-cw 1.9s linear infinite}
+      .boot-arc{stroke-dasharray:22 268;stroke-dashoffset:0;animation:boot-thread 1.5s cubic-bezier(.65,0,.35,1) infinite}
+      .boot-head{position:absolute;inset:0;width:100%;height:100%;animation:boot-orbit 2.4s cubic-bezier(.6,0,.4,1) infinite}
+      .boot-btn{position:relative;z-index:1;display:block;animation:boot-breathe 2.8s ease-in-out infinite}
+      @keyframes boot-cw{to{transform:rotate(360deg)}}
+      @keyframes boot-ccw{to{transform:rotate(-360deg)}}
+      @keyframes boot-orbit{0%{transform:rotate(-20deg)}50%{transform:rotate(175deg)}100%{transform:rotate(340deg)}}
+      @keyframes boot-thread{0%{stroke-dasharray:20 270;stroke-dashoffset:0}50%{stroke-dasharray:140 150;stroke-dashoffset:-75}100%{stroke-dasharray:20 270;stroke-dashoffset:-289}}
+      @keyframes boot-breathe{0%,100%{transform:scale(.96) rotate(-5deg)}50%{transform:scale(1.03) rotate(5deg)}}
+      @media (prefers-reduced-motion:reduce){.boot-stitch,.boot-arc-wrap,.boot-arc,.boot-head,.boot-btn{animation:none}}
     </style>
   </head>
   <body>
     <div id="root">
       <div id="boot-loader" aria-label="Yükleniyor" role="status">
         <div class="boot-ring">
-          <svg class="boot-arc" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(205,164,96,0.16)" stroke-width="1.8"/>
-            <circle cx="50" cy="50" r="46" fill="none" stroke="#CDA460" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="78 212"/>
+          <svg class="boot-stitch" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="48.5" fill="none" stroke="rgba(205,164,96,0.22)" stroke-width="1" stroke-dasharray="3.2 5.2" stroke-linecap="round"/>
           </svg>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="76" height="76" aria-hidden="true" style="position:relative;z-index:1;display:block">
+          <svg class="boot-arc-wrap" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(205,164,96,0.12)" stroke-width="1.5"/>
+            <circle class="boot-arc" cx="50" cy="50" r="44" fill="none" stroke="#CDA460" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <svg class="boot-head" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="94" cy="50" r="2.2" fill="#F7E3AC"/>
+          </svg>
+          <svg class="boot-btn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="76" height="76" aria-hidden="true">
             <defs>
               <linearGradient id="bootRim" x1="0.12" y1="0.08" x2="0.88" y2="0.92">
                 <stop offset="0%" stop-color="#F7E3AC"/>

@@ -154,32 +154,62 @@ export function CircularLogoLoader({
       className="flex flex-col items-center justify-center gap-4"
     >
       <div className={`relative ${boxSize} flex items-center justify-center`}>
+        {/* Yavaş ters yöne dönen teyel dikişi halkası */}
         <svg
           viewBox="0 0 100 100"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full animate-[spin_1s_linear_infinite] motion-reduce:animate-none"
+          className="atelier-stitch-ring absolute inset-0 w-full h-full"
         >
           <circle
             cx="50"
             cy="50"
-            r="46"
+            r="48.5"
             fill="none"
-            stroke="rgba(205, 164, 96, 0.16)"
-            strokeWidth="2"
+            stroke="rgba(205, 164, 96, 0.22)"
+            strokeWidth="1"
+            strokeDasharray="3.2 5.2"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Uzayıp kısalan pirinç iplik yayı */}
+        <svg
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+          className="atelier-arc-wrap absolute inset-0 w-full h-full"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="44"
+            fill="none"
+            stroke="rgba(205, 164, 96, 0.12)"
+            strokeWidth="1.5"
           />
           <circle
             cx="50"
             cy="50"
-            r="46"
+            r="44"
             fill="none"
             stroke="#CDA460"
-            strokeWidth="2.4"
+            strokeWidth="2.2"
             strokeLinecap="round"
-            strokeDasharray="78 212"
+            className="atelier-arc-stroke"
           />
         </svg>
 
-        <BrandLogo className={`${logoSize} relative z-10`} />
+        {/* İkinci yörüngede gezinen altın iğne ucu ışıltısı */}
+        <svg
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+          className="atelier-orbit-dot absolute inset-0 w-full h-full"
+        >
+          <circle cx="94" cy="50" r="2.2" fill="#F7E3AC" />
+        </svg>
+
+        <BrandLogo
+          className={`${logoSize} atelier-logo-breathe relative z-10`}
+        />
       </div>
 
       {isLarge && (
