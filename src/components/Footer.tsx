@@ -1,5 +1,6 @@
 import { MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
+import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   const whatsappHref = buildWhatsAppUrl(
@@ -14,9 +15,10 @@ export function Footer() {
             <div className="md:col-span-5">
               <a
                 href="#hero"
-                className="font-display text-2xl font-semibold text-[var(--text-primary)]"
+                className="inline-flex items-center gap-2.5 font-display text-2xl font-semibold text-[var(--text-primary)]"
               >
-                {SITE_CONFIG.brandName}
+                <BrandLogo className="w-7 h-7 shrink-0" />
+                <span>{SITE_CONFIG.brandName}</span>
               </a>
               <p className="mt-2.5 text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
                 {SITE_CONFIG.tagline}. Tek parça özenli onarımdan terzi ve atölye

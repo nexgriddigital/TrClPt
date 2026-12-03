@@ -10,13 +10,14 @@
  */
 
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { MotionConfig, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin, Scissors } from 'lucide-react';
 import { SITE_CONFIG } from './config/siteConfig';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { AtelierMarquee } from './components/AtelierMarquee';
 import { Footer } from './components/Footer';
+import { CircularLogoLoader } from './components/BrandLogo';
 import crocodileLeatherTexture from './assets/images/crocodile_leather_texture_1796317686060.webp';
 
 const ButtonConfigurator = lazy(() =>
@@ -49,6 +50,21 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hakkimizda');
   const [aboutImgError, setAboutImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const [showLoader, setShowLoader] = useState(() => !shouldReduceMotion);
+
+  // İlk açılışta kısa ve akıcı dairesel logo yükleme geçişi
+  useEffect(() => {
+    if (!showLoader) return;
+    let dismissed = false;
+    const hide = () => {
+      if (!dismissed) {
+        dismissed = true;
+        setShowLoader(false);
+      }
+    };
+    const minTimer = window.setTimeout(hide, 550);
+    return () => window.clearTimeout(minTimer);
+  }, [showLoader]);
 
   // İlk ekran açıldıktan sonra boş zamanda alt bölüm paketlerini arka planda hazırla
   useEffect(() => {
@@ -119,6 +135,20 @@ export default function App() {
             }}
           />
         </div>
+        {/* Giriş Dairesel Logo Yükleme Animasyonu */}
+        <AnimatePresence>
+          {showLoader && (
+            <motion.div
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-0 z-50 bg-[var(--bg-canvas)] flex items-center justify-center"
+            >
+              <CircularLogoLoader size="lg" label="Sayfa yükleniyor" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Klavye ile hızlı ana içeriğe atlama bağlantısı */}
         <a
           href="#hakkimizda"
@@ -320,14 +350,26 @@ export default function App() {
               </div>
 
               {/* Etkileşimli Düğme Seçici */}
-              <Suspense fallback={null}>
+              <Suspense
+                fallback={
+                  <div className="py-12 flex items-center justify-center">
+                    <CircularLogoLoader size="sm" label="Düğme seçici yükleniyor" />
+                  </div>
+                }
+              >
                 <ButtonConfigurator />
               </Suspense>
             </div>
           </section>
 
           {/* 6. Çalışma Süreci (5 Adım) */}
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="py-10 flex items-center justify-center">
+                <CircularLogoLoader size="sm" label="Süreç bölümü yükleniyor" />
+              </div>
+            }
+          >
             <ProcessSection />
           </Suspense>
 
@@ -378,17 +420,35 @@ export default function App() {
           </section>
 
           {/* 8. Galeri */}
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="py-10 flex items-center justify-center">
+                <CircularLogoLoader size="sm" label="Galeri yükleniyor" />
+              </div>
+            }
+          >
             <GallerySection />
           </Suspense>
 
           {/* 9. Rehber */}
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="py-10 flex items-center justify-center">
+                <CircularLogoLoader size="sm" label="Rehber yükleniyor" />
+              </div>
+            }
+          >
             <GuideSection />
           </Suspense>
 
           {/* 10. İletişim ve WhatsApp Formu */}
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <div className="py-10 flex items-center justify-center">
+                <CircularLogoLoader size="sm" label="İletişim bölümü yükleniyor" />
+              </div>
+            }
+          >
             <ContactSection />
           </Suspense>
         </main>

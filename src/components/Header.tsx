@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   activeSection: string;
@@ -40,12 +41,13 @@ export function Header({ activeSection }: HeaderProps) {
       }`}
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-8">
-        {/* Bölge 1: Tek satırlık marka adı */}
+        {/* Bölge 1: Logo ve tek satırlık marka adı */}
         <a
           href="#hero"
-          className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-90"
+          className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-90"
         >
-          {SITE_CONFIG.brandName}
+          <BrandLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+          <span>{SITE_CONFIG.brandName}</span>
         </a>
 
         {/* Bölge 2: Masaüstü tek satır gezinme bağlantıları */}
