@@ -35,6 +35,8 @@ export default defineConfig(() => {
       },
     },
     build: {
+      minify: 'esbuild' as const,
+      cssMinify: true,
       rolldownOptions: {
         output: {
           codeSplitting: {

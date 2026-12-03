@@ -1,32 +1,132 @@
+import { useId } from 'react';
+
 interface BrandLogoProps {
   className?: string;
 }
 
 export function BrandLogo({ className = 'w-8 h-8' }: BrandLogoProps) {
+  const uid = useId().replace(/:/g, '');
+  const rimId = `btn-rim-${uid}`;
+  const dishId = `btn-dish-${uid}`;
+  const sheenId = `btn-sheen-${uid}`;
+  const silkId = `btn-silk-${uid}`;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 64 64"
       aria-hidden="true"
-      className={className}
+      className={`${className} drop-shadow-[0_2px_8px_rgba(205,164,96,0.22)]`}
     >
-      <circle cx="32" cy="32" r="29" fill="#171512" stroke="#CDA460" strokeWidth="3" />
+      <defs>
+        <linearGradient id={rimId} x1="0.12" y1="0.08" x2="0.88" y2="0.92">
+          <stop offset="0%" stopColor="#F7E3AC" />
+          <stop offset="38%" stopColor="#D4AA63" />
+          <stop offset="72%" stopColor="#9A7234" />
+          <stop offset="100%" stopColor="#5B3F17" />
+        </linearGradient>
+        <radialGradient id={dishId} cx="35%" cy="32%" r="72%">
+          <stop offset="0%" stopColor="#56361D" />
+          <stop offset="48%" stopColor="#2B1A0E" />
+          <stop offset="85%" stopColor="#170E08" />
+          <stop offset="100%" stopColor="#0D0805" />
+        </radialGradient>
+        <linearGradient id={sheenId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFF4D8" stopOpacity="0.24" />
+          <stop offset="45%" stopColor="#FFF4D8" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#FFF4D8" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={silkId} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#E7D3AA" />
+          <stop offset="50%" stopColor="#FAF2E1" />
+          <stop offset="100%" stopColor="#C9A86A" />
+        </linearGradient>
+      </defs>
+
+      {/* Dış pahlı fırçalanmış pirinç çerçeve */}
       <circle
         cx="32"
         cy="32"
-        r="22"
-        fill="none"
-        stroke="rgba(245, 240, 230, 0.22)"
-        strokeWidth="1.5"
+        r="29.5"
+        fill={`url(#${rimId})`}
+        stroke="#3D290F"
+        strokeWidth="1.2"
       />
-      <circle cx="24" cy="24" r="3" fill="#0B0A09" />
-      <circle cx="40" cy="24" r="3" fill="#0B0A09" />
-      <circle cx="24" cy="40" r="3" fill="#0B0A09" />
-      <circle cx="40" cy="40" r="3" fill="#0B0A09" />
+      <circle
+        cx="32"
+        cy="32"
+        r="27"
+        fill="none"
+        stroke="rgba(255, 245, 215, 0.48)"
+        strokeWidth="0.9"
+      />
+
+      {/* İç koyu kehribar-boynuz çanak */}
+      <circle
+        cx="32"
+        cy="32"
+        r="22.5"
+        fill={`url(#${dishId})`}
+        stroke="#140C07"
+        strokeWidth="1.4"
+      />
+      {/* İnce pirinç kakma halka */}
+      <circle
+        cx="32"
+        cy="32"
+        r="19.8"
+        fill="none"
+        stroke="rgba(229, 195, 128, 0.45)"
+        strokeWidth="0.9"
+      />
+      {/* Üst-sol saten ışık yansıması */}
+      <path d="M12 28 A21 21 0 0 1 44 13 A23 23 0 0 0 14 35 Z" fill={`url(#${sheenId})`} />
+
+      {/* 4 adet parlak kenarlı düğme deliği */}
+      <circle
+        cx="24"
+        cy="24"
+        r="3.4"
+        fill="#070503"
+        stroke="rgba(231, 198, 134, 0.42)"
+        strokeWidth="0.8"
+      />
+      <circle
+        cx="40"
+        cy="24"
+        r="3.4"
+        fill="#070503"
+        stroke="rgba(231, 198, 134, 0.42)"
+        strokeWidth="0.8"
+      />
+      <circle
+        cx="24"
+        cy="40"
+        r="3.4"
+        fill="#070503"
+        stroke="rgba(231, 198, 134, 0.42)"
+        strokeWidth="0.8"
+      />
+      <circle
+        cx="40"
+        cy="40"
+        r="3.4"
+        fill="#070503"
+        stroke="rgba(231, 198, 134, 0.42)"
+        strokeWidth="0.8"
+      />
+
+      {/* Paralel ipek terzi dikişi */}
       <path
-        d="M24 24L40 40M40 24L24 40"
-        stroke="#CDA460"
+        d="M24 25H40M24 41H40"
+        stroke="rgba(0,0,0,0.75)"
         strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M24 24H40M24 40H40"
+        stroke={`url(#${silkId})`}
+        strokeWidth="2.3"
         strokeLinecap="round"
       />
     </svg>
@@ -39,12 +139,12 @@ interface CircularLogoLoaderProps {
 }
 
 export function CircularLogoLoader({
-  size = 'lg',
+  size = 'sm',
   label = 'Yükleniyor',
 }: CircularLogoLoaderProps) {
   const isLarge = size === 'lg';
   const boxSize = isLarge ? 'w-24 h-24' : 'w-14 h-14';
-  const logoSize = isLarge ? 'w-11 h-11' : 'w-6 h-6';
+  const logoSize = isLarge ? 'w-12 h-12' : 'w-7 h-7';
 
   return (
     <div
@@ -54,11 +154,10 @@ export function CircularLogoLoader({
       className="flex flex-col items-center justify-center gap-4"
     >
       <div className={`relative ${boxSize} flex items-center justify-center`}>
-        {/* Sabit ince pirinç dış iz ve dönen dikiş yayı */}
         <svg
           viewBox="0 0 100 100"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full animate-[spin_1.15s_linear_infinite] motion-reduce:animate-none"
+          className="absolute inset-0 w-full h-full animate-[spin_1s_linear_infinite] motion-reduce:animate-none"
         >
           <circle
             cx="50"
@@ -80,8 +179,7 @@ export function CircularLogoLoader({
           />
         </svg>
 
-        {/* Merkezde sabit duran favicon/düğme logosu */}
-        <BrandLogo className={`${logoSize} relative z-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]`} />
+        <BrandLogo className={`${logoSize} relative z-10`} />
       </div>
 
       {isLarge && (

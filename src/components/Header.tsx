@@ -44,9 +44,9 @@ export function Header({ activeSection }: HeaderProps) {
         {/* Bölge 1: Logo ve tek satırlık marka adı */}
         <a
           href="#hero"
-          className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-90"
+          className="group inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-95"
         >
-          <BrandLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
+          <BrandLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-300 group-hover:rotate-12 motion-reduce:group-hover:rotate-0" />
           <span>{SITE_CONFIG.brandName}</span>
         </a>
 

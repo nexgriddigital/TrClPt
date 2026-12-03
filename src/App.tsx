@@ -10,7 +10,7 @@
  */
 
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
+import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin, Scissors } from 'lucide-react';
 import { SITE_CONFIG } from './config/siteConfig';
 import { Header } from './components/Header';
@@ -50,21 +50,6 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hakkimizda');
   const [aboutImgError, setAboutImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const [showLoader, setShowLoader] = useState(() => !shouldReduceMotion);
-
-  // İlk açılışta kısa ve akıcı dairesel logo yükleme geçişi
-  useEffect(() => {
-    if (!showLoader) return;
-    let dismissed = false;
-    const hide = () => {
-      if (!dismissed) {
-        dismissed = true;
-        setShowLoader(false);
-      }
-    };
-    const minTimer = window.setTimeout(hide, 550);
-    return () => window.clearTimeout(minTimer);
-  }, [showLoader]);
 
   // İlk ekran açıldıktan sonra boş zamanda alt bölüm paketlerini arka planda hazırla
   useEffect(() => {
@@ -135,20 +120,6 @@ export default function App() {
             }}
           />
         </div>
-        {/* Giriş Dairesel Logo Yükleme Animasyonu */}
-        <AnimatePresence>
-          {showLoader && (
-            <motion.div
-              initial={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-0 z-50 bg-[var(--bg-canvas)] flex items-center justify-center"
-            >
-              <CircularLogoLoader size="lg" label="Sayfa yükleniyor" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Klavye ile hızlı ana içeriğe atlama bağlantısı */}
         <a
           href="#hakkimizda"

@@ -1,9 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="29" fill="#171512" stroke="#CDA460" stroke-width="3" />
-  <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(245, 240, 230, 0.2)" stroke-width="1.5" />
-  <circle cx="24" cy="24" r="3" fill="#0B0A09" />
-  <circle cx="40" cy="24" r="3" fill="#0B0A09" />
-  <circle cx="24" cy="40" r="3" fill="#0B0A09" />
-  <circle cx="40" cy="40" r="3" fill="#0B0A09" />
-  <path d="M24 24L40 40M40 24L24 40" stroke="#CDA460" stroke-width="3.2" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="brassRim" x1="0.12" y1="0.08" x2="0.88" y2="0.92">
+      <stop offset="0%" stop-color="#F7E3AC" />
+      <stop offset="38%" stop-color="#D4AA63" />
+      <stop offset="72%" stop-color="#9A7234" />
+      <stop offset="100%" stop-color="#5B3F17" />
+    </linearGradient>
+    <radialGradient id="hornDish" cx="35%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#56361D" />
+      <stop offset="48%" stop-color="#2B1A0E" />
+      <stop offset="85%" stop-color="#170E08" />
+      <stop offset="100%" stop-color="#0D0805" />
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF4D8" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#FFF4D8" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#FFF4D8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7D3AA" />
+      <stop offset="50%" stop-color="#FAF2E1" />
+      <stop offset="100%" stop-color="#C9A86A" />
+    </linearGradient>
+  </defs>
+  <!-- Dış pahlı pirinç çerçeve -->
+  <circle cx="32" cy="32" r="29.5" fill="url(#brassRim)" stroke="#3D290F" stroke-width="1.2" />
+  <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255, 245, 215, 0.48)" stroke-width="0.9" />
+  <!-- İç koyu boynuz/kehribar çanak -->
+  <circle cx="32" cy="32" r="22.5" fill="url(#hornDish)" stroke="#140C07" stroke-width="1.4" />
+  <!-- İnce pirinç kakma çizgisi -->
+  <circle cx="32" cy="32" r="19.8" fill="none" stroke="rgba(229, 195, 128, 0.45)" stroke-width="0.9" />
+  <!-- Üst-sol ipeksi ışık yansıması -->
+  <path d="M12 28 A21 21 0 0 1 44 13 A23 23 0 0 0 14 35 Z" fill="url(#sheen)" />
+  <!-- 4 düğme deliği -->
+  <circle cx="24" cy="24" r="3.4" fill="#070503" stroke="rgba(231, 198, 134, 0.42)" stroke-width="0.8" />
+  <circle cx="40" cy="24" r="3.4" fill="#070503" stroke="rgba(231, 198, 134, 0.42)" stroke-width="0.8" />
+  <circle cx="24" cy="40" r="3.4" fill="#070503" stroke="rgba(231, 198, 134, 0.42)" stroke-width="0.8" />
+  <circle cx="40" cy="40" r="3.4" fill="#070503" stroke="rgba(231, 198, 134, 0.42)" stroke-width="0.8" />
+  <!-- Paralel yatay ipek dikişler (çarpı olmadan gerçek dikiş hissi) -->
+  <path d="M24 25H40M24 41H40" stroke="rgba(0,0,0,0.75)" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M24 24H40M24 40H40" stroke="url(#silk)" stroke-width="2.3" stroke-linecap="round" />
 </svg>
