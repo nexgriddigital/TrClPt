@@ -136,6 +136,7 @@ export function GallerySection() {
                         src={item.src}
                         alt={item.alt}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setBrokenImages((prev) => ({ ...prev, [item.id]: true }))

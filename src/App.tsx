@@ -9,19 +9,40 @@
  * ============================================================================
  */
 
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, MapPin, Scissors } from 'lucide-react';
 import { SITE_CONFIG } from './config/siteConfig';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { AtelierMarquee } from './components/AtelierMarquee';
-import { ButtonConfigurator } from './components/ButtonConfigurator';
-import { ProcessSection } from './components/ProcessSection';
-import { GallerySection } from './components/GallerySection';
-import { GuideSection } from './components/GuideSection';
-import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+
+const ButtonConfigurator = lazy(() =>
+  import('./components/ButtonConfigurator').then((m) => ({
+    default: m.ButtonConfigurator,
+  }))
+);
+const ProcessSection = lazy(() =>
+  import('./components/ProcessSection').then((m) => ({
+    default: m.ProcessSection,
+  }))
+);
+const GallerySection = lazy(() =>
+  import('./components/GallerySection').then((m) => ({
+    default: m.GallerySection,
+  }))
+);
+const GuideSection = lazy(() =>
+  import('./components/GuideSection').then((m) => ({
+    default: m.GuideSection,
+  }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({
+    default: m.ContactSection,
+  }))
+);
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hakkimizda');
@@ -259,12 +280,16 @@ export default function App() {
               </div>
 
               {/* Etkileşimli Düğme Seçici */}
-              <ButtonConfigurator />
+              <Suspense fallback={null}>
+                <ButtonConfigurator />
+              </Suspense>
             </div>
           </section>
 
           {/* 6. Çalışma Süreci (5 Adım) */}
-          <ProcessSection />
+          <Suspense fallback={null}>
+            <ProcessSection />
+          </Suspense>
 
           {/* 7. Çalışma İlkeleri (4 İlke) */}
           <section
@@ -312,14 +337,20 @@ export default function App() {
             </div>
           </section>
 
-          {/* 8. Galeri (6 Görsel + Lightbox) */}
-          <GallerySection />
+          {/* 8. Galeri */}
+          <Suspense fallback={null}>
+            <GallerySection />
+          </Suspense>
 
-          {/* 9. Rehber (3 Yazı Kartı) */}
-          <GuideSection />
+          {/* 9. Rehber */}
+          <Suspense fallback={null}>
+            <GuideSection />
+          </Suspense>
 
           {/* 10. İletişim ve WhatsApp Formu */}
-          <ContactSection />
+          <Suspense fallback={null}>
+            <ContactSection />
+          </Suspense>
         </main>
 
         {/* 11. Alt Menü ve Mobil Sabit İletişim Çubuğu */}

@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -8,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MapPin, MessageCircle, Phone, Scissors } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
 
 export function HeroSection() {
@@ -19,10 +18,10 @@ export function HeroSection() {
   const [activeSpecimenIdx, setActiveSpecimenIdx] = useState(1);
   const [stitchMode, setStitchMode] = useState<'cross' | 'parallel'>('cross');
   const [replayKey, setReplayKey] = useState(0);
+  const [brokenIds, setBrokenIds] = useState<Record<string, boolean>>({});
 
   const activeSpecimen = specimens[activeSpecimenIdx] ?? specimens[0];
 
-  // Fare hareketine bağlı çok hafif editoryal fotoğraf derinliği
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 100, damping: 24 });
@@ -61,6 +60,8 @@ export function HeroSection() {
     'Merhaba, düğme çeşitleriniz ve ilik/dikim hizmetleriniz hakkında bilgi almak istiyorum.'
   );
 
+  const isBroken = brokenIds[activeSpecimen.id];
+
   return (
     <section
       id="hero"
@@ -69,7 +70,7 @@ export function HeroSection() {
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Sol Kolon: Editoryal Başlık, Düğme Odağı ve Ana Aksiyonlar */}
+          {/* Sol Kolon */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs tracking-wide text-[var(--accent-brass)] mb-4">
               {SITE_CONFIG.tagline} · {SITE_CONFIG.locationShort}
@@ -93,7 +94,6 @@ export function HeroSection() {
               aynı tezgahta özenle tamamlayalım.
             </p>
 
-            {/* Ana Eylemler */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={whatsappHref}
@@ -114,7 +114,6 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Sade Değerlendirme ve Konum Bilgisi */}
             <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
                 <MapPin className="w-3.5 h-3.5 text-[var(--accent-brass)]" aria-hidden="true" />
@@ -150,44 +149,50 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Sağ Kolon: Gerçek Makro Fotoğraf Vitrini + İnce Teknik Dikiş Şeması */}
+          {/* Sağ Kolon: Hızlı Yüklenen Makro Düğme Vitrini */}
           <div className="lg:col-span-6 flex flex-col justify-between bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden">
-            {/* Tam Netlikte Makro Düğme Fotoğrafı (Üzerinde karikatür/kutu yok) */}
             <div
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
               className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-elevated)]"
             >
-              <AnimatePresence mode="wait">
+              {!isBroken ? (
                 <motion.div
-                  key={activeSpecimen.id}
                   style={{
                     x: shouldReduceMotion ? 0 : smoothX,
                     y: shouldReduceMotion ? 0 : photoScrollY,
                   }}
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1.01 }}
-                  exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="absolute inset-[-12px]"
                 >
                   <motion.img
+                    key={activeSpecimen.id}
                     style={{ y: shouldReduceMotion ? 0 : smoothY }}
                     src={activeSpecimen.backdropSrc}
                     alt={activeSpecimen.backdropAlt}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    onError={() =>
+                      setBrokenIds((prev) => ({ ...prev, [activeSpecimen.id]: true }))
+                    }
+                    className="w-full h-full object-cover transition-opacity duration-300"
                   />
                 </motion.div>
-              </AnimatePresence>
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[var(--bg-elevated)] to-[var(--bg-canvas)]">
+                  <Scissors className="w-8 h-8 text-[var(--accent-brass)] mb-3" aria-hidden="true" />
+                  <p className="font-display text-2xl text-[var(--text-primary)]">
+                    {activeSpecimen.label}
+                  </p>
+                </div>
+              )}
 
-              {/* Sadece alt kenarda metin okunabilirliği için hafif geçiş */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
               />
 
-              {/* Fotoğraf Alt Köşe Açıklaması */}
               <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
                 <div>
                   <p className="font-display text-2xl font-normal text-[#F5F0E6] leading-none">
@@ -203,7 +208,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* İnce Terzi Teknik Çizimi ve Dikiş Animasyonu Bandı */}
+            {/* İnce Teknik Çizim Bandı */}
             <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
                 <svg
@@ -213,7 +218,6 @@ export function HeroSection() {
                   role="img"
                   aria-label="İnce pirinç çizgili göz ilik ve dikiş şeması"
                 >
-                  {/* Göz ilik teknik konturu */}
                   <motion.path
                     d="M 8 14 L 36 14 A 6 6 0 1 1 36 20 L 8 20 Z"
                     fill="none"
@@ -222,9 +226,8 @@ export function HeroSection() {
                     strokeDasharray="2 1.8"
                     initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                     animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                   />
-                  {/* Düğme teknik konturu */}
                   <circle
                     cx="82"
                     cy="17"
@@ -247,7 +250,7 @@ export function HeroSection() {
                         strokeLinecap="round"
                         initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                         animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.5, delay: 0.4 }}
+                        transition={{ duration: 0.45, delay: 0.35 }}
                       />
                     </>
                   ) : activeSpecimen.holes === 4 ? (
@@ -268,7 +271,7 @@ export function HeroSection() {
                             strokeLinecap="round"
                             initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                             animate={{ pathLength: 1 }}
-                            transition={{ duration: 0.4, delay: 0.35 }}
+                            transition={{ duration: 0.35, delay: 0.3 }}
                           />
                           <motion.line
                             x1="86"
@@ -280,7 +283,7 @@ export function HeroSection() {
                             strokeLinecap="round"
                             initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                             animate={{ pathLength: 1 }}
-                            transition={{ duration: 0.4, delay: 0.6 }}
+                            transition={{ duration: 0.35, delay: 0.55 }}
                           />
                         </>
                       ) : (
@@ -295,7 +298,7 @@ export function HeroSection() {
                             strokeLinecap="round"
                             initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                             animate={{ pathLength: 1 }}
-                            transition={{ duration: 0.4, delay: 0.35 }}
+                            transition={{ duration: 0.35, delay: 0.3 }}
                           />
                           <motion.line
                             x1="78"
@@ -307,7 +310,7 @@ export function HeroSection() {
                             strokeLinecap="round"
                             initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                             animate={{ pathLength: 1 }}
-                            transition={{ duration: 0.4, delay: 0.6 }}
+                            transition={{ duration: 0.35, delay: 0.55 }}
                           />
                         </>
                       )}
@@ -323,7 +326,7 @@ export function HeroSection() {
                       strokeDasharray="1.8 2.2"
                       initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.7, delay: 0.3 }}
+                      transition={{ duration: 0.6, delay: 0.25 }}
                     />
                   )}
                 </svg>
@@ -364,7 +367,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Alt 4 Malzeme Sekmesi (Kırpılma olmadan net tek satır) */}
+            {/* 4 Malzeme Sekmesi */}
             <div className="grid grid-cols-4 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] divide-x divide-[var(--border-hairline)]">
               {specimens.map((item, idx) => {
                 const selected = idx === activeSpecimenIdx;

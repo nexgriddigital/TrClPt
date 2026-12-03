@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
 import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.jpg';
@@ -34,6 +34,8 @@ export function ButtonConfigurator() {
   const [selectedSizeId, setSelectedSizeId] = useState(sizes[2].id);
   const [selectedColorId, setSelectedColorId] = useState(colors[1].id);
   const [selectedFabricId, setSelectedFabricId] = useState(fabrics[0].id);
+
+  const [brokenTypes, setBrokenTypes] = useState<Record<string, boolean>>({});
 
   const activeType = types.find((t) => t.id === selectedTypeId) ?? types[0];
   const activeSize = sizes.find((s) => s.id === selectedSizeId) ?? sizes[1];
@@ -204,19 +206,24 @@ export function ButtonConfigurator() {
           <div>
             {/* Üst: Seçilen Malzemenin Gerçek Makro Fotoğrafı */}
             <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-              <AnimatePresence mode="wait">
-                <motion.img
+              {!brokenTypes[activeType.id] ? (
+                <img
                   key={activeType.id}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-                  transition={{ duration: 0.35 }}
+                  onError={() =>
+                    setBrokenTypes((prev) => ({ ...prev, [activeType.id]: true }))
+                  }
                   className="w-full h-full object-cover"
                 />
-              </AnimatePresence>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs text-[var(--text-muted)]">
+                  {activeType.label}
+                </div>
+              )}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
