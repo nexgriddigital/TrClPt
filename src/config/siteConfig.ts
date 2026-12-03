@@ -111,20 +111,21 @@ export const SITE_CONFIG = {
   // 1. Marka ve Temel Bilgiler
   brandName: 'İlik Düğmeci Dükkan',
   tagline: 'Seçkin düğme çeşitleri, ilik açma ve dikim atölyesi',
-  locationShort: '[İlçe / İstanbul]',
+  locationShort: 'Kağıthane / İstanbul',
 
-  // 2. İletişim Yer Tutucuları (Gerçek bilgilerle değiştirin)
+  // 2. İletişim Bilgileri
   contact: {
-    phoneDisplay: '05XX XXX XX XX',
-    phoneHref: 'tel:+905XXXXXXXXX',
-    // WhatsApp bağlantısı için ülke kodu ile boşluksuz rakam (ör. 905321234567)
-    whatsappNumber: '905XXXXXXXXX',
-    address: '[Mahalle, Sokak, No, İlçe/İstanbul]',
-    workingHours: '[Pzt–Cmt 09:00–19:00]',
-    googleMapsUrl: '',
-    googleRatingPlaceholder: 'Google puanı ve harita bağlantısı eklenecek',
+    phoneDisplay: '0544 224 66 28',
+    phoneHref: 'tel:+905442246628',
+    // WhatsApp bağlantısı için ülke kodu ile boşluksuz rakam
+    whatsappNumber: '905442246628',
+    address: 'Çağlayan, Cihanşah Sk no:21c, 34413 Kağıthane/İstanbul',
+    workingHours: '',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=%C3%87a%C4%9Flayan%2C+Cihan%C5%9Fah+Sk+no%3A21c%2C+34413+Ka%C4%9F%C4%B1thane%2F%C4%B0stanbul',
+    googleRatingPlaceholder: 'Atölye Konumu',
     googleRatingScore: null as string | null,
-    googleReviewNote: 'Müşteri yorumları bağlantısı yakında eklenecektir.',
+    googleReviewNote: 'Çağlayan, Cihanşah Sk no:21c, 34413 Kağıthane/İstanbul',
   },
 
   // 3. Navigasyon Bağlantıları

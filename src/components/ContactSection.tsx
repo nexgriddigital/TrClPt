@@ -36,9 +36,7 @@ export function ContactSection() {
     link.click();
   };
 
-  const directWaHref = buildWhatsAppUrl(
-    'Merhaba, adres ve çalışma saatleriniz hakkında bilgi almak istiyorum.'
-  );
+  const directWaHref = `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`;
 
   return (
     <section id="iletisim" className="bg-black/20">
@@ -95,9 +93,9 @@ export function ContactSection() {
                     href={directWaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-base text-[var(--text-primary)] hover:text-[var(--accent-brass)] transition-colors"
+                    className="font-tabular inline-flex items-center gap-1.5 text-base text-[var(--accent-brass)] hover:text-[var(--accent-brass-hover)] transition-colors"
                   >
-                    <span>Doğrudan mesaj başlatın</span>
+                    <span>{SITE_CONFIG.contact.phoneDisplay}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -128,15 +126,17 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="py-4 flex items-start gap-4">
-                <Clock className="w-4 h-4 text-[var(--accent-brass)] mt-1 shrink-0" aria-hidden="true" />
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">Çalışma Saatleri</div>
-                  <p className="font-tabular text-base text-[var(--text-primary)]">
-                    {SITE_CONFIG.contact.workingHours}
-                  </p>
+              {SITE_CONFIG.contact.workingHours && (
+                <div className="py-4 flex items-start gap-4">
+                  <Clock className="w-4 h-4 text-[var(--accent-brass)] mt-1 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="text-xs text-[var(--text-muted)]">Çalışma Saatleri</div>
+                    <p className="font-tabular text-base text-[var(--text-primary)]">
+                      {SITE_CONFIG.contact.workingHours}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </motion.div>
 

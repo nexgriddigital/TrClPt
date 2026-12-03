@@ -73,9 +73,11 @@ export function Footer() {
                 Atölye Bilgileri
               </p>
               <p className="text-[var(--text-secondary)]">{SITE_CONFIG.contact.address}</p>
-              <p className="font-tabular text-[var(--text-secondary)]">
-                {SITE_CONFIG.contact.workingHours}
-              </p>
+              {SITE_CONFIG.contact.workingHours && (
+                <p className="font-tabular text-[var(--text-secondary)]">
+                  {SITE_CONFIG.contact.workingHours}
+                </p>
+              )}
               <a
                 href={SITE_CONFIG.contact.phoneHref}
                 className="font-tabular block text-[var(--accent-brass)] hover:underline pt-1"
