@@ -143,8 +143,8 @@ export function CircularLogoLoader({
   label = 'Yükleniyor',
 }: CircularLogoLoaderProps) {
   const isLarge = size === 'lg';
-  const boxSize = isLarge ? 'w-24 h-24' : 'w-14 h-14';
-  const logoSize = isLarge ? 'w-12 h-12' : 'w-7 h-7';
+  const boxSize = isLarge ? 'w-32 h-32 sm:w-36 sm:h-36' : 'w-20 h-20';
+  const logoSize = isLarge ? 'w-[72px] h-[72px] sm:w-20 sm:h-20' : 'w-11 h-11';
 
   return (
     <div

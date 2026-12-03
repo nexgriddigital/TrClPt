@@ -17,7 +17,7 @@ export function Footer() {
                 href="#hero"
                 className="inline-flex items-center gap-2.5 font-display text-2xl font-semibold text-[var(--text-primary)]"
               >
-                <BrandLogo className="w-7 h-7 shrink-0" />
+                <BrandLogo className="w-9 h-9 shrink-0" />
                 <span>{SITE_CONFIG.brandName}</span>
               </a>
               <p className="mt-2.5 text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">

@@ -46,7 +46,7 @@ export function Header({ activeSection }: HeaderProps) {
           href="#hero"
           className="group inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-95"
         >
-          <BrandLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-300 group-hover:rotate-12 motion-reduce:group-hover:rotate-0" />
+          <BrandLogo className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:rotate-12 motion-reduce:group-hover:rotate-0" />
           <span>{SITE_CONFIG.brandName}</span>
         </a>
 
