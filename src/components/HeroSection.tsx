@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -22,16 +22,10 @@ export function HeroSection() {
 
   const activeSpecimen = specimens[activeSpecimenIdx] ?? specimens[0];
 
-  // İlk açılış sonrasında diğer 3 küçük vitrin görselini arka planda önbelleğe al
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      specimens.forEach((item) => {
-        const img = new Image();
-        img.src = item.backdropSrc;
-      });
-    }, 800);
-    return () => window.clearTimeout(timer);
-  }, [specimens]);
+  const preloadSpecimen = (src: string) => {
+    const img = new Image();
+    img.src = src;
+  };
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -82,12 +76,7 @@ export function HeroSection() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">
           {/* Sol Kolon */}
-          <motion.div
-            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-center"
-          >
+          <div className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs tracking-wide text-[var(--accent-brass)] mb-3 sm:mb-4">
               {SITE_CONFIG.tagline} · {SITE_CONFIG.locationShort}
             </p>
@@ -163,15 +152,10 @@ export function HeroSection() {
                 </>
               )}
             </div>
-          </motion.div>
+          </div>
 
           {/* Sağ Kolon: Yumuşak Geçişli Makro Düğme Vitrini */}
-          <motion.div
-            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-between bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
-          >
+          <div className="lg:col-span-6 flex flex-col justify-between bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden">
             <div
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
@@ -400,6 +384,8 @@ export function HeroSection() {
                     key={item.id}
                     type="button"
                     onClick={() => handleSelectSpecimen(idx)}
+                    onMouseEnter={() => preloadSpecimen(item.backdropSrc)}
+                    onFocus={() => preloadSpecimen(item.backdropSrc)}
                     aria-pressed={selected}
                     className={`relative min-h-[44px] py-3 px-3 flex items-center justify-center gap-2 text-xs font-medium transition-colors duration-200 whitespace-nowrap border-b sm:border-b-0 border-r border-[var(--border-hairline)] ${
                       idx % 2 === 1 ? 'border-r-0 sm:border-r' : ''
@@ -429,7 +415,7 @@ export function HeroSection() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

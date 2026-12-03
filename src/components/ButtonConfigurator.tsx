@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
-import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.jpg';
-import buttonsHornTortoiseImg from '../assets/images/buttons_horn_tortoise_1796313204343.jpg';
-import galleryCoveredButtonsImg from '../assets/images/gallery_covered_buttons_1796312758933.jpg';
-import buttonsBrassMetalImg from '../assets/images/buttons_brass_metal_1796313203311.jpg';
+import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.webp';
+import buttonsHornTortoiseImg from '../assets/images/buttons_horn_tortoise_1796313204343.webp';
+import galleryCoveredButtonsImg from '../assets/images/gallery_covered_buttons_1796312758933.webp';
+import buttonsBrassMetalImg from '../assets/images/buttons_brass_metal_1796313203311.webp';
 
 const TYPE_PHOTO_MAP: Record<string, { src: string; alt: string }> = {
   sedef: {

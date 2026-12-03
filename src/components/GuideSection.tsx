@@ -45,7 +45,7 @@ export function GuideSection() {
               whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className="flex flex-col justify-between p-5 sm:p-6 bg-[var(--bg-canvas)]/92 backdrop-blur-[2px] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
+              className="flex flex-col justify-between p-5 sm:p-6 bg-[var(--bg-canvas)]/94 border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
             >
               <div>
                 <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] mb-4">

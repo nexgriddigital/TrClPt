@@ -17,7 +17,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { AtelierMarquee } from './components/AtelierMarquee';
 import { Footer } from './components/Footer';
-import crocodileLeatherTexture from './assets/images/crocodile_leather_texture_1796317686060.jpg';
+import crocodileLeatherTexture from './assets/images/crocodile_leather_texture_1796317686060.webp';
 
 const ButtonConfigurator = lazy(() =>
   import('./components/ButtonConfigurator').then((m) => ({
@@ -50,15 +50,20 @@ export default function App() {
   const [aboutImgError, setAboutImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  // İlk boyama sonrası alt bölüm paketlerini arka planda hazırla (çapa linklerin kesintisiz kaydırması için)
+  // İlk ekran açıldıktan sonra boş zamanda alt bölüm paketlerini arka planda hazırla
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    const preload = () => {
       void import('./components/ButtonConfigurator');
       void import('./components/ProcessSection');
       void import('./components/GallerySection');
       void import('./components/GuideSection');
       void import('./components/ContactSection');
-    }, 300);
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(preload, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(preload, 2200);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -102,6 +107,7 @@ export default function App() {
             src={crocodileLeatherTexture}
             alt=""
             decoding="async"
+            fetchPriority="low"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover opacity-35"
           />
@@ -291,7 +297,7 @@ export default function App() {
                     whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.35, delay: index * 0.04 }}
-                    className={`p-5 sm:p-6 bg-[var(--bg-canvas)]/92 backdrop-blur-[2px] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm flex flex-col justify-between ${
+                    className={`p-5 sm:p-6 bg-[var(--bg-canvas)]/94 border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm flex flex-col justify-between ${
                       service.featured ? 'lg:col-span-2' : 'lg:col-span-1'
                     }`}
                   >
@@ -354,7 +360,7 @@ export default function App() {
                     whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.3, delay: idx * 0.05 }}
-                    className="p-5 sm:p-6 bg-[var(--bg-canvas)]/92 backdrop-blur-[2px] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
+                    className="p-5 sm:p-6 bg-[var(--bg-canvas)]/94 border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm"
                   >
                     <span className="font-tabular text-xs text-[var(--accent-brass)] block mb-3">
                       {principle.number}

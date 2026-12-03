@@ -8,14 +8,14 @@
  * ============================================================================
  */
 
-import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.jpg';
-import buttonsHornTortoiseImg from '../assets/images/buttons_horn_tortoise_1796313204343.jpg';
-import buttonsBrassMetalImg from '../assets/images/buttons_brass_metal_1796313203311.jpg';
-import buttonsShowcaseCounterImg from '../assets/images/buttons_showcase_counter_1796313203118.jpg';
-import galleryButtonCollectionImg from '../assets/images/gallery_button_collection_1796312756334.jpg';
-import galleryCoveredButtonsImg from '../assets/images/gallery_covered_buttons_1796312758933.jpg';
-import galleryButtonholeStitchImg from '../assets/images/gallery_buttonhole_stitch_1796312757446.jpg';
-import gallerySnapsRivetsImg from '../assets/images/gallery_snaps_rivets_1796312757681.jpg';
+import buttonsMotherOfPearlImg from '../assets/images/buttons_mother_of_pearl_1796313203964.webp';
+import buttonsHornTortoiseImg from '../assets/images/buttons_horn_tortoise_1796313204343.webp';
+import buttonsBrassMetalImg from '../assets/images/buttons_brass_metal_1796313203311.webp';
+import buttonsShowcaseCounterImg from '../assets/images/buttons_showcase_counter_1796313203118.webp';
+import galleryButtonCollectionImg from '../assets/images/gallery_button_collection_1796312756334.webp';
+import galleryCoveredButtonsImg from '../assets/images/gallery_covered_buttons_1796312758933.webp';
+import galleryButtonholeStitchImg from '../assets/images/gallery_buttonhole_stitch_1796312757446.webp';
+import gallerySnapsRivetsImg from '../assets/images/gallery_snaps_rivets_1796312757681.webp';
 
 export interface ServiceItem {
   number: string;
