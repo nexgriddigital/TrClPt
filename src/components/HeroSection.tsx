@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -21,6 +21,17 @@ export function HeroSection() {
   const [brokenIds, setBrokenIds] = useState<Record<string, boolean>>({});
 
   const activeSpecimen = specimens[activeSpecimenIdx] ?? specimens[0];
+
+  // İlk açılış sonrasında diğer 3 küçük vitrin görselini arka planda önbelleğe al
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      specimens.forEach((item) => {
+        const img = new Image();
+        img.src = item.backdropSrc;
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [specimens]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -71,7 +82,12 @@ export function HeroSection() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Sol Kolon */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <motion.div
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 flex flex-col justify-center"
+          >
             <p className="text-xs tracking-wide text-[var(--accent-brass)] mb-4">
               {SITE_CONFIG.tagline} · {SITE_CONFIG.locationShort}
             </p>
@@ -99,7 +115,7 @@ export function HeroSection() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-colors duration-200 rounded-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-all duration-200 rounded-sm whitespace-nowrap shrink-0 active:scale-[0.98]"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp&apos;tan yazın</span>
@@ -107,7 +123,7 @@ export function HeroSection() {
 
               <a
                 href={SITE_CONFIG.contact.phoneHref}
-                className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-colors duration-200 rounded-sm whitespace-nowrap shrink-0 font-tabular"
+                className="inline-flex items-center gap-2.5 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--border-brass)] transition-all duration-200 rounded-sm whitespace-nowrap shrink-0 font-tabular active:scale-[0.98]"
               >
                 <Phone className="w-4 h-4 text-[var(--accent-brass)]" aria-hidden="true" />
                 <span>{SITE_CONFIG.contact.phoneDisplay}</span>
@@ -147,10 +163,15 @@ export function HeroSection() {
                 </>
               )}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Sağ Kolon: Hızlı Yüklenen Makro Düğme Vitrini */}
-          <div className="lg:col-span-6 flex flex-col justify-between bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden">
+          {/* Sağ Kolon: Yumuşak Geçişli Makro Düğme Vitrini */}
+          <motion.div
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 flex flex-col justify-between bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
+          >
             <div
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
@@ -166,6 +187,9 @@ export function HeroSection() {
                 >
                   <motion.img
                     key={activeSpecimen.id}
+                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.4, scale: 1.025 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
                     style={{ y: shouldReduceMotion ? 0 : smoothY }}
                     src={activeSpecimen.backdropSrc}
                     alt={activeSpecimen.backdropAlt}
@@ -176,7 +200,7 @@ export function HeroSection() {
                     onError={() =>
                       setBrokenIds((prev) => ({ ...prev, [activeSpecimen.id]: true }))
                     }
-                    className="w-full h-full object-cover transition-opacity duration-300"
+                    className="w-full h-full object-cover"
                   />
                 </motion.div>
               ) : (
@@ -390,7 +414,9 @@ export function HeroSection() {
                     />
                     <span>{item.label}</span>
                     {selected && (
-                      <span
+                      <motion.span
+                        layoutId={shouldReduceMotion ? undefined : 'hero-specimen-tab'}
+                        transition={{ type: 'spring', stiffness: 350, damping: 32 }}
                         aria-hidden="true"
                         className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--accent-brass)]"
                       />
@@ -399,7 +425,7 @@ export function HeroSection() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

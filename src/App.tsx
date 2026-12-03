@@ -49,6 +49,18 @@ export default function App() {
   const [aboutImgError, setAboutImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
+  // İlk boyama sonrası alt bölüm paketlerini arka planda hazırla (çapa linklerin kesintisiz kaydırması için)
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void import('./components/ButtonConfigurator');
+      void import('./components/ProcessSection');
+      void import('./components/GallerySection');
+      void import('./components/GuideSection');
+      void import('./components/ContactSection');
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Üst menü aktif bölüm göstergesi (IntersectionObserver)
   useEffect(() => {
     const sectionIds = SITE_CONFIG.navigation.map((n) => n.id);
@@ -118,6 +130,7 @@ export default function App() {
                       src={SITE_CONFIG.about.image.src}
                       alt={SITE_CONFIG.about.image.alt}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => setAboutImgError(true)}
                       className="w-full h-full object-cover"

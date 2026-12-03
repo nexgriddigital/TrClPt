@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
 
@@ -9,6 +10,7 @@ interface HeaderProps {
 export function Header({ activeSection }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -31,17 +33,17 @@ export function Header({ activeSection }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-200 ${
+      className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolled
           ? 'bg-[var(--bg-canvas)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]'
           : 'bg-[var(--bg-canvas)]/80 backdrop-blur-sm border-b border-transparent'
       }`}
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-8">
-        {/* Bölge 1: Tek satırlık marka adı (ek etiket veya rozet yok) */}
+        {/* Bölge 1: Tek satırlık marka adı */}
         <a
           href="#hero"
-          className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
+          className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-90"
         >
           {SITE_CONFIG.brandName}
         </a>
@@ -64,12 +66,14 @@ export function Header({ activeSection }: HeaderProps) {
                 }`}
               >
                 {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-px bg-[var(--accent-brass)] transition-transform duration-200 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
+                {isActive && (
+                  <motion.span
+                    layoutId={shouldReduceMotion ? undefined : 'nav-active-underline'}
+                    transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-0.5 h-px bg-[var(--accent-brass)]"
+                  />
+                )}
               </a>
             );
           })}
@@ -104,43 +108,49 @@ export function Header({ activeSection }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobil Açılır Menü */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4"
-        >
-          <nav aria-label="Mobil gezinme" className="flex flex-col gap-1">
-            {SITE_CONFIG.navigation.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-2.5 px-2 text-base font-medium border-b border-[var(--border-hairline)] last:border-b-0 transition-colors ${
-                    isActive
-                      ? 'text-[var(--accent-brass)]'
-                      : 'text-[var(--text-primary)]'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] rounded-sm"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>WhatsApp&apos;tan yazın</span>
-            </a>
-          </nav>
-        </div>
-      )}
+      {/* Mobil Açılır Menü (Yumuşak geçişli) */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-nav-drawer"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4"
+          >
+            <nav aria-label="Mobil gezinme" className="flex flex-col gap-1">
+              {SITE_CONFIG.navigation.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-2.5 px-2 text-base font-medium border-b border-[var(--border-hairline)] last:border-b-0 transition-colors ${
+                      isActive
+                        ? 'text-[var(--accent-brass)]'
+                        : 'text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] rounded-sm"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>WhatsApp&apos;tan yazın</span>
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

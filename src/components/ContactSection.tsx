@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/siteConfig';
 
@@ -7,6 +8,7 @@ export function ContactSection() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -27,7 +29,6 @@ export function ContactSection() {
     const waUrl = buildWhatsAppUrl(fullText);
     setPreparedUrl(waUrl);
 
-    // window.open yerine standart bağlantı tıklaması ile güvenli yönlendirme
     const link = document.createElement('a');
     link.href = waUrl;
     link.target = '_blank';
@@ -44,7 +45,13 @@ export function ContactSection() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Sol Kolon: İletişim Bilgileri ve Konum */}
-          <div className="lg:col-span-6 space-y-8">
+          <motion.div
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 space-y-8"
+          >
             <div>
               <p className="text-xs text-[var(--accent-brass)] mb-3">İletişim</p>
               <h2
@@ -131,10 +138,16 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Sağ Kolon: WhatsApp Mesaj Formu */}
-          <div className="lg:col-span-6 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm p-6 sm:p-8">
+          <motion.div
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm p-6 sm:p-8"
+          >
             <h3 className="font-display text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">
               Hızlı WhatsApp Mesajı
             </h3>
@@ -157,7 +170,7 @@ export function ContactSection() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Örn. Ayşe Yılmaz"
                   required
-                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -175,7 +188,7 @@ export function ContactSection() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Örn. 1 adet yün kaban için 4 göz ilik ve boynuz düğme dikimi yaptırmak istiyorum."
                   required
-                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none resize-y"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-brass)] focus:outline-none resize-y transition-colors"
                 />
               </div>
 
@@ -187,14 +200,18 @@ export function ContactSection() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-colors duration-200 rounded-sm whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium bg-[var(--accent-brass)] text-[var(--accent-ink)] hover:bg-[var(--accent-brass-hover)] transition-all duration-200 rounded-sm whitespace-nowrap active:scale-[0.99]"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp&apos;ta Mesajı Gönder</span>
               </button>
 
               {preparedUrl && (
-                <div className="p-3.5 bg-[var(--bg-canvas)] border border-[var(--border-brass)] rounded-sm text-xs text-[var(--text-secondary)] flex flex-wrap items-center justify-between gap-2">
+                <motion.div
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-3.5 bg-[var(--bg-canvas)] border border-[var(--border-brass)] rounded-sm text-xs text-[var(--text-secondary)] flex flex-wrap items-center justify-between gap-2"
+                >
                   <span>Mesajınız WhatsApp bağlantısı olarak hazırlandı.</span>
                   <a
                     href={preparedUrl}
@@ -205,10 +222,10 @@ export function ContactSection() {
                     <span>Tekrar Aç</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
-                </div>
+                </motion.div>
               )}
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

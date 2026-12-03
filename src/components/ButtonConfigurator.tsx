@@ -207,8 +207,11 @@ export function ButtonConfigurator() {
             {/* Üst: Seçilen Malzemenin Gerçek Makro Fotoğrafı */}
             <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
               {!brokenTypes[activeType.id] ? (
-                <img
+                <motion.img
                   key={activeType.id}
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.45 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
                   loading="lazy"

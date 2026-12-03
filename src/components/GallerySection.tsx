@@ -200,74 +200,88 @@ export function GallerySection() {
         </motion.div>
       </div>
 
-      {/* Erişilebilir Lightbox Modal */}
-      {activeItem && selectedIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={closeModal}
-          className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
+      {/* Erişilebilir Lightbox Modal (Yumuşak geçişli) */}
+      <AnimatePresence>
+        {activeItem && selectedIndex !== null && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={closeModal}
+            className="fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           >
-            <div className="px-5 py-3.5 border-b border-[var(--border-hairline)] flex items-center justify-between gap-4">
-              <div>
-                <h3 className="font-display text-xl text-[var(--text-primary)]">
-                  {activeItem.title}
-                </h3>
-                <p className="text-xs text-[var(--text-muted)]">
-                  {activeItem.category} · {activeItem.toneNote} · {selectedIndex + 1} /{' '}
-                  {visibleItems.length}
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-sm overflow-hidden"
+            >
+              <div className="px-5 py-3.5 border-b border-[var(--border-hairline)] flex items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-xl text-[var(--text-primary)]">
+                    {activeItem.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    {activeItem.category} · {activeItem.toneNote} · {selectedIndex + 1} /{' '}
+                    {visibleItems.length}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  aria-label="Görseli kapat"
+                  className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="relative bg-black flex items-center justify-center max-h-[70vh]">
+                <motion.img
+                  key={activeItem.id}
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0.4 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.25 }}
+                  src={activeItem.src}
+                  alt={activeItem.alt}
+                  referrerPolicy="no-referrer"
+                  className="w-full max-h-[70vh] object-contain"
+                />
+              </div>
+
+              <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                  {activeItem.alt}
                 </p>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    aria-label="Önceki görsel"
+                    className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    aria-label="Sonraki görsel"
+                    className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)] transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={closeModal}
-                aria-label="Görseli kapat"
-                className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)]"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="relative bg-black flex items-center justify-center max-h-[70vh]">
-              <img
-                src={activeItem.src}
-                alt={activeItem.alt}
-                referrerPolicy="no-referrer"
-                className="w-full max-h-[70vh] object-contain"
-              />
-            </div>
-
-            <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                {activeItem.alt}
-              </p>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={showPrev}
-                  aria-label="Önceki görsel"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)]"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={showNext}
-                  aria-label="Sonraki görsel"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-sm border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--border-brass)]"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
