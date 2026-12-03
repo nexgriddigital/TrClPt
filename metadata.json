@@ -1,0 +1,8 @@
+{
+  "name": "İlik Düğmeci Dükkan",
+  "description": "Gömlek, ceket ve kabanlar için ilik açma, düğme dikme, kaplama düğme, çıtçıt ve perçin atölyesi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
