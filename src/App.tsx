@@ -51,6 +51,30 @@ export default function App() {
   const [aboutImgError, setAboutImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
+  // Başlangıç yükleme ekranını en az 2.5 sn gösterdikten sonra yumuşakça kaldır
+  useEffect(() => {
+    const loader = document.getElementById('boot-loader');
+    if (!loader) return;
+
+    const minDuration = shouldReduceMotion ? 0 : 2500;
+    const elapsed = typeof performance !== 'undefined' ? performance.now() : 0;
+    const remaining = Math.max(0, minDuration - elapsed);
+
+    let removeTimer = 0;
+    const fadeTimer = window.setTimeout(() => {
+      loader.style.opacity = '0';
+      loader.style.pointerEvents = 'none';
+      removeTimer = window.setTimeout(() => {
+        loader.remove();
+      }, 420);
+    }, remaining);
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [shouldReduceMotion]);
+
   // İlk ekran açıldıktan sonra boş zamanda alt bölüm paketlerini arka planda hazırla
   useEffect(() => {
     const preload = () => {
